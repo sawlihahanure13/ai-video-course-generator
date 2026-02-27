@@ -1,6 +1,6 @@
 "use client"
 import React, { useEffect, useState } from 'react'
-import axios from 'axios';
+import axios from 'axios'
 import { UserDetailContext } from '@/config/context/UserDetailContext';
 function Provider({ children }: { children: React.ReactNode }) {
 
@@ -10,8 +10,8 @@ function Provider({ children }: { children: React.ReactNode }) {
     CreateNewUser();
   }, [])
 
-  const CreateNewUser = async () => {
-    const result = await axios.post('/api/user', {});
+  const CreateNewUser= async () => {
+    const result = await axios.post('/api/user/generate-course-layout', {});
     console.log(result.data);
     setUserDetail(result?.data);
   }
